@@ -1,27 +1,44 @@
+# Minecraft Army Battles
 
-Installation information
-=======
+Minecraft Army Battles is a NeoForge mod for creating armies of Minecraft-style soldiers and commanding them in single-player and multiplayer battles.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions at [github](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## Phase 1 foundation
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+- Minecraft: 1.21.1
+- NeoForge: 21.1.269
+- Java: 21
+- Gradle: 8.14.3 wrapper
+- Initial milestone: Swordsman soldier
 
-> **Note**: For Eclipse, use tasks in `Launch Group` instead of ones founds in `Java Application`. A preparation task must run before launching the game. NeoGradle uses launch groups to do these subsequently.
+## Development
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+Requirements:
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+- JDK 21
+- Git
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+Build:
+
+```bash
+./gradlew build
+```
+
+Run the development client:
+
+```bash
+./gradlew runClient
+```
+
+Run the development server:
+
+```bash
+./gradlew runServer
+```
+
+The mod does not add gameplay or entities yet. Phase 1 is limited to a clean, compilable foundation.
+
+See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## License
+
+The project license and copyright holder are pending approval. `TEMPLATE_LICENSE.txt` is upstream NeoForge template information, not a license for this mod.
