@@ -2,7 +2,7 @@
 
 ## Phase 1: Foundation
 
-Create and verify a stable Minecraft 1.21.1 NeoForge project.
+Create and verify the Minecraft 26.4.1 NeoForge project foundation. The available NeoForge build is currently beta.
 
 ## Phase 2: Basic Soldier
 

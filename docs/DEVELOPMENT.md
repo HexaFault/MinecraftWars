@@ -2,17 +2,19 @@
 
 ## Baseline
 
-- Minecraft: 1.21.1
-- NeoForge: 21.1.269
-- NeoForge Gradle plugin: 7.0.170
-- Java toolchain: 21
-- Gradle wrapper: 8.14.3
+- Minecraft: 26.4.1
+- NeoForge: 26.4.1.9-beta
+- NeoForge Gradle plugin: 7.1.39
+- Java toolchain: 25
+- Gradle wrapper: 9.2.1
 
-Minecraft 1.21.1 and NeoForge 21.1.x provide a stable Java 21 baseline. Minecraft 26.1 is currently beta and requires Java 25, making it premature for this new project.
+The requested Minecraft 26.4.1 target is available with NeoForge 26.4.1.9-beta. NeoForge 26.4 is still a beta line, so loader APIs and build compatibility may change in later releases. The official 26.4 MDK targets Java 25, NeoGradle 7.1.x, and Gradle 9.2.1.
+
+Run Gradle itself with Java 25 as well as compiling with the Java 25 toolchain. The first Minecraft decompile uses the active Gradle JVM.
 
 ## Player-looking soldiers
 
-Do not extend `Player`. A custom NPC entity should extend a supported `LivingEntity` or `PathfinderMob`, such as `HumanoidMob` if the target API exposes a suitable base. In Minecraft 1.21.1, the simplest maintainable approach is a custom `LivingEntity`-derived mob using a vanilla humanoid model and registered equipment, with server AI and a dedicated client renderer.
+Do not extend `Player`. A custom NPC entity should extend a supported mob/entity base in the 26.4.1 API and use server AI plus a dedicated client renderer with a vanilla humanoid model. Verify the exact renderer and entity APIs against the mapped Minecraft/NeoForge sources before implementing the Swordsman.
 
 Concerns to address in later phases:
 

@@ -4,17 +4,17 @@ Minecraft Army Battles is a NeoForge mod for creating armies of Minecraft-style 
 
 ## Phase 1 foundation
 
-- Minecraft: 1.21.1
-- NeoForge: 21.1.269
-- Java: 21
-- Gradle: 8.14.3 wrapper
+- Minecraft: 26.4.1
+- NeoForge: 26.4.1.9-beta
+- Java: 25
+- Gradle: 9.2.1 wrapper
 - Initial milestone: Swordsman soldier
 
 ## Development
 
 Requirements:
 
-- JDK 21
+- JDK 25
 - Git
 
 Build:
@@ -41,4 +41,4 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), [docs/ARCHITECTURE.md](docs/ARCH
 
 ## License
 
-The project license and copyright holder are pending approval. `TEMPLATE_LICENSE.txt` is upstream NeoForge template information, not a license for this mod.
+NeoForge `26.4.1.9-beta` is a beta release. The project license and copyright holder are pending approval.
