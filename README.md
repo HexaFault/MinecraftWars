@@ -39,6 +39,16 @@ The mod does not add gameplay or entities yet. Phase 1 is limited to a clean, co
 
 See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/ROADMAP.md](docs/ROADMAP.md).
 
+## Install the prerelease
+
+Install NeoForge 26.4.1.9-beta and Java 25 first. From the Minecraft instance directory on a client, or the server directory on a dedicated server, run:
+
+```bash
+mkdir -p mods && curl -fL 'https://github.com/HexaFault/MinecraftWars/releases/download/v1.0.0-beta.1/armybattles-1.0.0.jar' -o mods/armybattles-1.0.0.jar
+```
+
+Use the same JAR on the client and server. Both must run Minecraft 26.4.1 with NeoForge.
+
 ## License
 
 NeoForge `26.4.1.9-beta` is a beta release. The project license and copyright holder are pending approval.
