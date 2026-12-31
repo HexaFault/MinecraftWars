@@ -3,12 +3,12 @@
 ## Baseline
 
 - Minecraft: 26.4.1
-- NeoForge: 26.4.1.9-beta
+- NeoForge: 26.4.1.3-beta
 - NeoForge Gradle plugin: 7.1.39
 - Java toolchain: 25
 - Gradle wrapper: 9.2.1
 
-The requested Minecraft 26.4.1 target is available with NeoForge 26.4.1.9-beta. NeoForge 26.4 is still a beta line, so loader APIs and build compatibility may change in later releases. The official 26.4 MDK targets Java 25, NeoGradle 7.1.x, and Gradle 9.2.1.
+This build targets Minecraft 26.4.1 with NeoForge 26.4.1.3-beta to support launchers that have not yet exposed later beta builds. NeoForge 26.4 is still a beta line, so loader APIs and build compatibility may change in later releases. The official 26.4 MDK targets Java 25, NeoGradle 7.1.x, and Gradle 9.2.1.
 
 Run Gradle itself with Java 25 as well as compiling with the Java 25 toolchain. The first Minecraft decompile uses the active Gradle JVM.
 
