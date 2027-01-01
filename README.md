@@ -8,6 +8,7 @@ Minecraft Army Battles is a NeoForge mod for creating armies of Minecraft-style 
 - NeoForge: 26.4.1.3-beta
 - Java: 25
 - Gradle: 9.2.1 wrapper
+- Mod version: `0.0.1-beta.4` (unreleased source build)
 - Current milestone: Swordsman teams, spawning, and basic orders
 
 ## Development
