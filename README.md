@@ -8,7 +8,7 @@ Minecraft Army Battles is a NeoForge mod for creating armies of Minecraft-style 
 - NeoForge: 26.4.1.3-beta
 - Java: 25
 - Gradle: 9.2.1 wrapper
-- Mod version: `0.0.1-beta.4` (unreleased source build)
+- Mod version: `0.0.1-beta.5`
 - Current milestone: Swordsman teams, spawning, and basic orders
 
 ## Development
@@ -42,12 +42,12 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), [docs/ARCHITECTURE.md](docs/ARCH
 
 ## Install the prerelease
 
-The latest prerelease is `v0.0.1-beta.4`. Earlier prereleases remain available for rollback; `v1.0.0-beta.3` contains only the Phase 2 Swordsman.
+The latest prerelease is `v0.0.1-beta.5`. Earlier prereleases remain available for rollback; `v1.0.0-beta.3` contains only the Phase 2 Swordsman.
 
 Install NeoForge 26.4.1.3-beta and Java 25 first. From the Minecraft instance directory on a client, or the server directory on a dedicated server, run:
 
 ```bash
-mkdir -p mods && curl -fL 'https://github.com/HexaFault/MinecraftWars/releases/download/v0.0.1-beta.4/armybattles-0.0.1-beta.4.jar' -o mods/armybattles-0.0.1-beta.4.jar
+mkdir -p mods && curl -fL 'https://github.com/HexaFault/MinecraftWars/releases/download/v0.0.1-beta.5/armybattles-0.0.1-beta.5.jar' -o mods/armybattles-0.0.1-beta.5.jar
 ```
 
 Use the same JAR on the client and server. Both must run Minecraft 26.4.1 with NeoForge.

@@ -49,6 +49,7 @@ public final class Swordsman extends PathfinderMob {
 
     @Override
     protected void registerGoals() {
+            this.goalSelector.addGoal(1, new HoldPositionGoal(this));
             this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true) {
                 @Override
                 public boolean canUse() {
@@ -165,6 +166,35 @@ public final class Swordsman extends PathfinderMob {
             FOLLOW,
             HOLD,
             ATTACK
+        }
+
+        private static final class HoldPositionGoal extends Goal {
+            private final Swordsman swordsman;
+
+            private HoldPositionGoal(Swordsman swordsman) {
+                this.swordsman = swordsman;
+                this.setFlags(EnumSet.of(Goal.Flag.MOVE));
+            }
+
+            @Override
+            public boolean canUse() {
+                return this.swordsman.order == Order.HOLD;
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return this.swordsman.order == Order.HOLD;
+            }
+
+            @Override
+            public void start() {
+                this.swordsman.getNavigation().stop();
+            }
+
+            @Override
+            public void tick() {
+                this.swordsman.getNavigation().stop();
+            }
         }
 
         private static final class FollowCommanderGoal extends Goal {

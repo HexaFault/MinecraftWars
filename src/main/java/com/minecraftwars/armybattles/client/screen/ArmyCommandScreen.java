@@ -13,6 +13,7 @@ public final class ArmyCommandScreen extends Screen {
 
     private ArmyTeam selectedTeam = ArmyTeam.RED;
     private int soldierCount = 5;
+    private Button soldierCountButton;
 
     public ArmyCommandScreen() {
         super(Component.translatable("gui.armybattles.title"));
@@ -33,13 +34,20 @@ public final class ArmyCommandScreen extends Screen {
                 .bounds(centerX - 100, top, 200, 20)
                 .build());
 
+        this.soldierCountButton = this.addRenderableWidget(Button.builder(
+                        Component.literal(Integer.toString(this.soldierCount)),
+                        button -> { })
+                .bounds(centerX - 45, top + 27, 90, 20)
+                .build());
         this.addRenderableWidget(Button.builder(Component.literal("-"), button -> {
                     this.soldierCount = Math.max(1, this.soldierCount - 1);
+                    this.updateSoldierCountButton();
                 })
                 .bounds(centerX - 90, top + 27, 35, 20)
                 .build());
         this.addRenderableWidget(Button.builder(Component.literal("+"), button -> {
                     this.soldierCount = Math.min(MAX_REQUEST_COUNT, this.soldierCount + 1);
+                    this.updateSoldierCountButton();
                 })
                 .bounds(centerX + 55, top + 27, 35, 20)
                 .build());
@@ -91,9 +99,6 @@ public final class ArmyCommandScreen extends Screen {
         int top = this.height / 2 - 112;
         graphics.centeredText(this.font, this.title, centerX, top - 18, 0xFFFFFF);
         graphics.centeredText(this.font,
-                Component.translatable("gui.armybattles.spawn_count", this.soldierCount),
-                centerX, top + 32, 0xFFFFFF);
-        graphics.centeredText(this.font,
                 Component.translatable("gui.armybattles.target_team",
                         this.selectedTeam == ArmyTeam.RED
                                 ? ArmyTeam.BLUE.nameComponent() : ArmyTeam.RED.nameComponent()),
@@ -103,6 +108,10 @@ public final class ArmyCommandScreen extends Screen {
     private Component teamLabel() {
         return Component.translatable("gui.armybattles.selected_team",
                 this.selectedTeam.nameComponent());
+    }
+
+    private void updateSoldierCountButton() {
+        this.soldierCountButton.setMessage(Component.literal(Integer.toString(this.soldierCount)));
     }
 
     private void send(int action) {
