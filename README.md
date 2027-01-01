@@ -42,12 +42,12 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), [docs/ARCHITECTURE.md](docs/ARCH
 
 ## Install the prerelease
 
-The latest published prerelease is `v0.0.1-beta.5`. It does not include the named-army and health-bar changes in the current source. Earlier prereleases remain available for rollback.
+The latest prerelease is `v0.0.1-beta.6`, including named, color-coded armies and the overhead health bar. Earlier prereleases remain available for rollback.
 
 Install NeoForge 26.4.1.3-beta and Java 25 first. From the Minecraft instance directory on a client, or the server directory on a dedicated server, run:
 
 ```bash
-mkdir -p mods && curl -fL 'https://github.com/HexaFault/MinecraftWars/releases/download/v0.0.1-beta.5/armybattles-0.0.1-beta.5.jar' -o mods/armybattles-0.0.1-beta.5.jar
+mkdir -p mods && curl -fL 'https://github.com/HexaFault/MinecraftWars/releases/download/v0.0.1-beta.6/armybattles-0.0.1-beta.6.jar' -o mods/armybattles-0.0.1-beta.6.jar
 ```
 
 Use the same JAR on the client and server. Both must run Minecraft 26.4.1 with NeoForge.
