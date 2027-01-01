@@ -6,7 +6,7 @@ Create and verify the Minecraft 26.4.1 NeoForge project foundation. The availabl
 
 ## Phase 2: Basic Soldier
 
-Implement the Swordsman entity, humanoid rendering, sword equipment, and test spawning.
+Implement the Swordsman entity, humanoid rendering, sword equipment, and test spawning. The initial implementation is summonable and wanders; combat is deferred to Phase 6.
 
 ## Phase 3: Ownership
 

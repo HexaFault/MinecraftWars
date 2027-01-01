@@ -49,3 +49,7 @@ Run dedicated server:
 ```bash
 ./gradlew runServer
 ```
+
+## Phase 2 manual check
+
+Install the mod on both the client and server, start a world, and run `/summon armybattles:swordsman` as an operator or with cheats enabled. Confirm the entity appears as a player-model humanoid, holds an iron sword, wanders, and can take damage. It has no attack behavior yet.

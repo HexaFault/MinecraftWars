@@ -2,13 +2,13 @@
 
 Minecraft Army Battles is a NeoForge mod for creating armies of Minecraft-style soldiers and commanding them in single-player and multiplayer battles.
 
-## Phase 1 foundation
+## Current build: Phase 2 foundation
 
 - Minecraft: 26.4.1
 - NeoForge: 26.4.1.3-beta
 - Java: 25
 - Gradle: 9.2.1 wrapper
-- Initial milestone: Swordsman soldier
+- Current milestone: Basic Swordsman soldier
 
 ## Development
 
@@ -35,7 +35,7 @@ Run the development server:
 ./gradlew runServer
 ```
 
-The mod does not add gameplay or entities yet. Phase 1 is limited to a clean, compilable foundation.
+The initial Swordsman can be spawned for testing. Army ownership, commands, combat, and graphical interfaces are not implemented yet.
 
 See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -44,10 +44,18 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), [docs/ARCHITECTURE.md](docs/ARCH
 Install NeoForge 26.4.1.3-beta and Java 25 first. From the Minecraft instance directory on a client, or the server directory on a dedicated server, run:
 
 ```bash
-mkdir -p mods && curl -fL 'https://github.com/HexaFault/MinecraftWars/releases/download/v1.0.0-beta.2/armybattles-1.0.0.jar' -o mods/armybattles-1.0.0.jar
+mkdir -p mods && curl -fL 'https://github.com/HexaFault/MinecraftWars/releases/download/v1.0.0-beta.3/armybattles-1.0.0.jar' -o mods/armybattles-1.0.0.jar
 ```
 
 Use the same JAR on the client and server. Both must run Minecraft 26.4.1 with NeoForge.
+
+After installation, use this in a world with cheats enabled or as a server operator:
+
+```text
+/summon armybattles:swordsman
+```
+
+The Swordsman has 20 health, holds an iron sword, and wanders nearby. It does not attack or follow players yet.
 
 ## License
 
