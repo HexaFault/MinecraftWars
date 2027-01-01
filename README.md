@@ -42,12 +42,12 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), [docs/ARCHITECTURE.md](docs/ARCH
 
 ## Install the prerelease
 
-The latest published prerelease is `v1.0.0-beta.3` and contains the Phase 2 Swordsman only. The army builder and commands described above are in the current source but are not yet included in a published release.
+The latest prerelease is `v0.0.1-beta.4`. Earlier prereleases remain available for rollback; `v1.0.0-beta.3` contains only the Phase 2 Swordsman.
 
 Install NeoForge 26.4.1.3-beta and Java 25 first. From the Minecraft instance directory on a client, or the server directory on a dedicated server, run:
 
 ```bash
-mkdir -p mods && curl -fL 'https://github.com/HexaFault/MinecraftWars/releases/download/v1.0.0-beta.3/armybattles-1.0.0.jar' -o mods/armybattles-1.0.0.jar
+mkdir -p mods && curl -fL 'https://github.com/HexaFault/MinecraftWars/releases/download/v0.0.1-beta.4/armybattles-0.0.1-beta.4.jar' -o mods/armybattles-0.0.1-beta.4.jar
 ```
 
 Use the same JAR on the client and server. Both must run Minecraft 26.4.1 with NeoForge.
