@@ -1,5 +1,6 @@
 package com.minecraftwars.armybattles.entity;
 
+import com.minecraftwars.armybattles.army.ArmyTeams;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.server.level.ServerLevel;
@@ -20,6 +21,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.scores.PlayerTeam;
 
 import java.util.EnumSet;
 import java.util.UUID;
@@ -28,8 +30,7 @@ public final class Swordsman extends PathfinderMob {
     private static final double MAX_PURSUIT_DISTANCE = 32.0;
 
     private UUID ownerId;
-    private int teamId;
-    private int targetTeamId = -1;
+    private UUID armyId;
     private Order order = Order.HOLD;
     private BlockPos attackOrigin = BlockPos.ZERO;
 
@@ -77,8 +78,8 @@ public final class Swordsman extends PathfinderMob {
                     false,
                     (target, level) -> target instanceof Swordsman enemy
                             && Swordsman.this.order == Order.ATTACK
-                            && enemy.teamId == Swordsman.this.targetTeamId
-                            && enemy.teamId != Swordsman.this.teamId
+                            && enemy.armyId != null
+                            && !enemy.armyId.equals(Swordsman.this.armyId)
                             && enemy.isAlive()
             ) {
                 @Override
@@ -101,18 +102,25 @@ public final class Swordsman extends PathfinderMob {
             return this.ownerId;
         }
 
-        public int getTeamId() {
-            return this.teamId;
-        }
-
-        public void setArmyIdentity(UUID ownerId, int teamId) {
+        public void setArmyIdentity(UUID ownerId, UUID armyId, String defaultArmyName) {
             this.ownerId = ownerId;
-            this.teamId = teamId;
+            this.armyId = armyId;
+            this.synchronizeArmyMembership(defaultArmyName);
         }
 
-        public void setOrder(Order order, int targetTeamId) {
+        private void synchronizeArmyMembership(String defaultArmyName) {
+            if (this.armyId == null || !(this.level() instanceof ServerLevel level)) {
+                return;
+            }
+
+            PlayerTeam armyTeam = ArmyTeams.getOrCreate(level, this.armyId, defaultArmyName);
+            if (level.getScoreboard().getPlayersTeam(this.getScoreboardName()) != armyTeam) {
+                level.getScoreboard().addPlayerToTeam(this.getScoreboardName(), armyTeam);
+            }
+        }
+
+        public void setOrder(Order order) {
             this.order = order;
-            this.targetTeamId = order == Order.ATTACK ? targetTeamId : -1;
             if (order == Order.ATTACK) {
                 this.attackOrigin = this.blockPosition();
             } else {
@@ -133,8 +141,9 @@ public final class Swordsman extends PathfinderMob {
             if (this.ownerId != null) {
                 output.store("ArmyOwner", UUIDUtil.CODEC, this.ownerId);
             }
-            output.putInt("ArmyTeam", this.teamId);
-            output.putInt("ArmyTargetTeam", this.targetTeamId);
+            if (this.armyId != null) {
+                output.store("ArmyId", UUIDUtil.CODEC, this.armyId);
+            }
             output.putString("ArmyOrder", this.order.name());
             output.putInt("AttackOriginX", this.attackOrigin.getX());
             output.putInt("AttackOriginY", this.attackOrigin.getY());
@@ -145,8 +154,7 @@ public final class Swordsman extends PathfinderMob {
         protected void readAdditionalSaveData(ValueInput input) {
             super.readAdditionalSaveData(input);
             this.ownerId = input.read("ArmyOwner", UUIDUtil.CODEC).orElse(null);
-            this.teamId = input.getIntOr("ArmyTeam", 0);
-            this.targetTeamId = input.getIntOr("ArmyTargetTeam", -1);
+            this.armyId = input.read("ArmyId", UUIDUtil.CODEC).orElse(this.ownerId);
             this.order = switch (input.getStringOr("ArmyOrder", "HOLD")) {
                 case "FOLLOW" -> Order.FOLLOW;
                 case "ATTACK" -> Order.ATTACK;
@@ -157,8 +165,16 @@ public final class Swordsman extends PathfinderMob {
                     input.getIntOr("AttackOriginY", this.blockPosition().getY()),
                     input.getIntOr("AttackOriginZ", this.blockPosition().getZ())
             );
-            if (this.order != Order.ATTACK) {
-                this.targetTeamId = -1;
+            if (this.ownerId != null && this.armyId != null) {
+                this.synchronizeArmyMembership("Army " + this.ownerId.toString().substring(0, 8));
+            }
+        }
+
+        @Override
+        public void onRemoval(RemovalReason reason) {
+            super.onRemoval(reason);
+            if (reason.shouldDestroy() && this.armyId != null) {
+                this.level().getScoreboard().removePlayerFromTeam(this.getScoreboardName());
             }
         }
 

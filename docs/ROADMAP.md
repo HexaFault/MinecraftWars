@@ -10,7 +10,7 @@ Implement the Swordsman entity, humanoid rendering, sword equipment, and test sp
 
 ## Phase 3: First Playable Army Battle
 
-Add two preset teams, owner UUID and team persistence, configurable spawning limits, default Follow, Hold Position, Attack, Stop Attack, and Retreat. Use the GUI for spawn and command actions. Initial combat only targets enemy Swordsmen within a bounded pursuit distance.
+Add one named, color-coded army per player, owner UUID persistence, configurable spawning limits, default Follow, Hold Position, Attack, Stop Attack, and Retreat. Display team color and health in a bar above each soldier. Use the GUI for army settings, spawning, and commands. Initial combat targets other players' Swordsmen within a bounded pursuit distance.
 
 ## Phase 4: Army Builder Expansion
 

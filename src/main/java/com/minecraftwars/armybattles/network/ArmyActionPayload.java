@@ -1,7 +1,6 @@
 package com.minecraftwars.armybattles.network;
 
 import com.minecraftwars.armybattles.ArmyBattles;
-import com.minecraftwars.armybattles.army.ArmyTeam;
 import com.minecraftwars.armybattles.config.ArmyConfig;
 import com.minecraftwars.armybattles.entity.ModEntities;
 import com.minecraftwars.armybattles.entity.Swordsman;
@@ -20,7 +19,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-public record ArmyActionPayload(int action, int team, int amount) implements CustomPacketPayload {
+public record ArmyActionPayload(int action, int amount) implements CustomPacketPayload {
     public static final int SPAWN = 0;
     public static final int FOLLOW = 1;
     public static final int HOLD = 2;
@@ -33,7 +32,6 @@ public record ArmyActionPayload(int action, int team, int amount) implements Cus
     public static final StreamCodec<RegistryFriendlyByteBuf, ArmyActionPayload> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.VAR_INT, ArmyActionPayload::action,
-                    ByteBufCodecs.VAR_INT, ArmyActionPayload::team,
                     ByteBufCodecs.VAR_INT, ArmyActionPayload::amount,
                     ArmyActionPayload::new
             );
@@ -49,17 +47,12 @@ public record ArmyActionPayload(int action, int team, int amount) implements Cus
                 return;
             }
 
-            ArmyTeam team = ArmyTeam.fromId(payload.team());
-            if (team == null) {
-                return;
-            }
-
             switch (payload.action()) {
-                case SPAWN -> spawn(player, team, payload.amount());
-                case FOLLOW -> issueOrder(player, team, Swordsman.Order.FOLLOW, -1, false);
-                case HOLD, STOP_ATTACK -> issueOrder(player, team, Swordsman.Order.HOLD, -1, false);
-                case ATTACK -> issueOrder(player, team, Swordsman.Order.ATTACK, team.enemyId(), true);
-                case RETREAT -> issueOrder(player, team, Swordsman.Order.FOLLOW, -1, true);
+                case SPAWN -> spawn(player, payload.amount());
+                case FOLLOW -> issueOrder(player, Swordsman.Order.FOLLOW, false);
+                case HOLD, STOP_ATTACK -> issueOrder(player, Swordsman.Order.HOLD, false);
+                case ATTACK -> issueOrder(player, Swordsman.Order.ATTACK, true);
+                case RETREAT -> issueOrder(player, Swordsman.Order.FOLLOW, true);
                 default -> {
                     // Unknown action codes are rejected without changing server state.
                 }
@@ -67,7 +60,7 @@ public record ArmyActionPayload(int action, int team, int amount) implements Cus
         });
     }
 
-    private static void spawn(ServerPlayer player, ArmyTeam team, int requestedCount) {
+    private static void spawn(ServerPlayer player, int requestedCount) {
         if (requestedCount < 1 || requestedCount > 64) {
             player.sendSystemMessage(Component.translatable("message.armybattles.invalid_count"));
             return;
@@ -99,20 +92,24 @@ public record ArmyActionPayload(int action, int team, int amount) implements Cus
                 break;
             }
 
-            soldier.setArmyIdentity(player.getUUID(), team.id());
-            soldier.setOrder(Swordsman.Order.FOLLOW, -1);
             if (!level.addFreshEntity(soldier)) {
                 break;
             }
+            soldier.setArmyIdentity(
+                    player.getUUID(),
+                    player.getUUID(),
+                    player.getName().getString() + "'s Army"
+            );
+            soldier.setOrder(Swordsman.Order.FOLLOW);
             spawned++;
         }
 
         if (spawned == requestedCount) {
             player.sendSystemMessage(Component.translatable(
-                    "message.armybattles.spawned", spawned, team.nameComponent()));
+                    "message.armybattles.spawned", spawned));
         } else {
             player.sendSystemMessage(Component.translatable(
-                    "message.armybattles.spawned_partial", spawned, requestedCount, team.nameComponent()));
+                    "message.armybattles.spawned_partial", spawned, requestedCount));
         }
     }
 
@@ -155,9 +152,7 @@ public record ArmyActionPayload(int action, int team, int amount) implements Cus
 
     private static void issueOrder(
             ServerPlayer player,
-            ArmyTeam team,
             Swordsman.Order order,
-            int targetTeam,
             boolean explicit
     ) {
         int ordered = 0;
@@ -167,10 +162,9 @@ public record ArmyActionPayload(int action, int team, int amount) implements Cus
             for (var entity : level.getAllEntities()) {
                 if (entity instanceof Swordsman swordsman
                         && player.getUUID().equals(swordsman.getOwnerId())
-                        && swordsman.getTeamId() == team.id()
                         && swordsman.level() == currentLevel
                         && swordsman.distanceToSqr(player) <= commandRangeSqr) {
-                    swordsman.setOrder(order, targetTeam);
+                    swordsman.setOrder(order);
                     ordered++;
                 }
             }

@@ -52,4 +52,4 @@ Run dedicated server:
 
 ## Army battle manual check
 
-Install the mod on both the client and server, start a world, and press G. Spawn soldiers for both teams and issue Attack, Stop Attack, Hold, Follow, and Retreat. Stop Attack and Hold should leave soldiers in place; only Follow or Retreat should make them resume following. Test two players on a dedicated server and confirm each can command only their own units. The synced server config `armybattles-server.toml` controls the per-player loaded-soldier cap.
+Install the mod on both the client and server, start a world, and press G. Set an army name and color, save, then spawn soldiers. Verify the color appears in the health bars and survives a restart. Issue Attack, Stop Attack, Hold, Follow, and Retreat; Stop Attack and Hold should leave soldiers in place, while Follow and Retreat resume following. On a dedicated server, confirm two players can rename/recolor only their own armies and cannot command each other's soldiers. The synced server config `armybattles-server.toml` controls the per-player loaded-soldier cap.

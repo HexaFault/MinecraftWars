@@ -8,8 +8,8 @@ Minecraft Army Battles is a NeoForge mod for creating armies of Minecraft-style 
 - NeoForge: 26.4.1.3-beta
 - Java: 25
 - Gradle: 9.2.1 wrapper
-- Mod version: `0.0.1-beta.5`
-- Current milestone: Swordsman teams, spawning, and basic orders
+- Mod version: `0.0.1-beta.6` (unreleased source build)
+- Current milestone: Named, color-coded player armies
 
 ## Development
 
@@ -36,13 +36,13 @@ Run the development server:
 ./gradlew runServer
 ```
 
-Press **G** in-game to open the Army Builder. Choose Red or Blue Team and a Swordsman count, then spawn the army. Spawned soldiers follow their owner by default.
+Press **G** in-game to open the Army Builder. Set your army name and color, save it, choose a Swordsman count, and spawn your army. Each player owns one army; soldiers follow their owner by default and show the army color in their health bar.
 
 See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Install the prerelease
 
-The latest prerelease is `v0.0.1-beta.5`. Earlier prereleases remain available for rollback; `v1.0.0-beta.3` contains only the Phase 2 Swordsman.
+The latest published prerelease is `v0.0.1-beta.5`. It does not include the named-army and health-bar changes in the current source. Earlier prereleases remain available for rollback.
 
 Install NeoForge 26.4.1.3-beta and Java 25 first. From the Minecraft instance directory on a client, or the server directory on a dedicated server, run:
 
@@ -52,14 +52,14 @@ mkdir -p mods && curl -fL 'https://github.com/HexaFault/MinecraftWars/releases/d
 
 Use the same JAR on the client and server. Both must run Minecraft 26.4.1 with NeoForge.
 
-In the Army Builder, select a team and use:
+In the Army Builder, use:
 
-- **Follow** sends that team back to its owner.
+- **Follow** sends your army back to you.
 - **Hold Position** and **Stop Attack** cancel targeting and leave soldiers where they are.
-- **Attack Enemy Team** orders them to attack the other team’s swordsmen.
+- **Attack Other Armies** orders them to attack other players’ swordsmen.
 - **Retreat** cancels the attack and sends them back to follow the owner.
 
-The server validates requests and caps each player’s loaded soldiers using the server config `armybattles-server.toml` (default 32). This is an early prototype: only Swordsmen and two preset teams are available, and attack pursuit is limited.
+The server validates requests and caps each player’s loaded soldiers using the server config `armybattles-server.toml` (default 32). This is an early prototype: only Swordsmen are available, and attack pursuit is limited.
 
 ## License
 
