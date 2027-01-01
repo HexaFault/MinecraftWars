@@ -1,3 +1,26 @@
 {
-  "entity.armybattles.swordsman": "Swordsman"
+  "entity.armybattles.swordsman": "Swordsman",
+  "key.armybattles.open_gui": "Open Army Builder",
+  "gui.armybattles.title": "Army Builder & Commands",
+  "gui.armybattles.selected_team": "Selected: %s",
+  "gui.armybattles.spawn_count": "Swordsmen to spawn: %s",
+  "gui.armybattles.target_team": "Attack target: %s",
+  "gui.armybattles.spawn": "Spawn Army",
+  "gui.armybattles.follow": "Follow",
+  "gui.armybattles.hold": "Hold Position",
+  "gui.armybattles.attack": "Attack Enemy Team",
+  "gui.armybattles.stop_attack": "Stop Attack",
+  "gui.armybattles.retreat": "Retreat",
+  "gui.armybattles.close": "Close",
+  "team.armybattles.red": "Red Team",
+  "team.armybattles.blue": "Blue Team",
+  "message.armybattles.invalid_count": "Choose between 1 and 64 swordsmen.",
+  "message.armybattles.army_limit": "You have reached the loaded-soldier limit of %s.",
+  "message.armybattles.spawned": "Spawned %s swordsmen for %s.",
+  "message.armybattles.spawned_partial": "Spawned %s of %s requested swordsmen for %s; no more safe nearby positions were available or the army limit was reached.",
+  "message.armybattles.no_soldiers_nearby": "No soldiers from that team are within command range.",
+  "message.armybattles.following": "%s soldiers are following you.",
+  "message.armybattles.holding": "%s soldiers are holding their current positions.",
+  "message.armybattles.attacking": "%s soldiers are attacking the opposing team.",
+  "message.armybattles.retreating": "%s soldiers are retreating to follow you."
 }

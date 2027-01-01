@@ -23,14 +23,12 @@ com.minecraftwars.armybattles
 
 ## Core ownership model
 
-An army is identified separately from its owner UUID. The initial ownership model supports player owners. The package layout reserves an extension point for faction owners and alliances.
-
-Each soldier stores a persistent owner UUID and army identity. Friendly checks use army identity and future faction/team relationships; they must never rely on client data.
+The initial prototype uses two fixed team identifiers (Red and Blue). Each soldier stores its owner UUID, team, order, and attack origin in entity data. Commands are scoped by the sending player's UUID and team; clients cannot submit an owner UUID or choose arbitrary entity targets.
 
 ## Persistence
 
-Persisted player ownership and army data will use NeoForge-supported world and saved data APIs. Soldier entity NBT will contain only entity-specific persistent state; durable army membership should remain centralized so ownership survives restarts and chunk unloading.
+Ownership and orders persist with each soldier through entity save data. The initial spawn cap counts loaded soldiers owned by the player; a persistent global army ledger is a future improvement for counting across unloaded chunks.
 
 ## Network model
 
-All future payloads use NeoForge custom payload APIs and contain only necessary action data. The server re-resolves players and entities, validates distances and limits, and rejects stale or unauthorized targets.
+The army action payload contains only an action, team identifier, and requested count. The server derives ownership from the authenticated connection and validates the action, team, count, spawn limit, safe spawn location, command range, and current dimension before changing soldiers.

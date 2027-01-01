@@ -50,6 +50,6 @@ Run dedicated server:
 ./gradlew runServer
 ```
 
-## Phase 2 manual check
+## Army battle manual check
 
-Install the mod on both the client and server, start a world, and run `/summon armybattles:swordsman` as an operator or with cheats enabled. Confirm the entity appears as a player-model humanoid, holds an iron sword, wanders, and can take damage. It has no attack behavior yet.
+Install the mod on both the client and server, start a world, and press G. Spawn soldiers for both teams and issue Attack, Stop Attack, Hold, Follow, and Retreat. Stop Attack and Hold should leave soldiers in place; only Follow or Retreat should make them resume following. Test two players on a dedicated server and confirm each can command only their own units. The synced server config `armybattles-server.toml` controls the per-player loaded-soldier cap.

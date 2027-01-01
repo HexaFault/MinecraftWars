@@ -8,21 +8,21 @@ Create and verify the Minecraft 26.4.1 NeoForge project foundation. The availabl
 
 Implement the Swordsman entity, humanoid rendering, sword equipment, and test spawning. The initial implementation is summonable and wanders; combat is deferred to Phase 6.
 
-## Phase 3: Ownership
+## Phase 3: First Playable Army Battle
 
-Add player owner UUIDs, army membership, persistence, and friendly/enemy checks.
+Add two preset teams, owner UUID and team persistence, configurable spawning limits, default Follow, Hold Position, Attack, Stop Attack, and Retreat. Use the GUI for spawn and command actions. Initial combat only targets enemy Swordsmen within a bounded pursuit distance.
 
-## Phase 4: Army Builder
+## Phase 4: Army Builder Expansion
 
-Add the G key, quantity UI, spawn request, server validation, and safe spawning.
+Add other soldier types, team/faction management, and richer army controls.
 
-## Phase 5: Basic Commands
+## Phase 5: Advanced Commands
 
-Implement Follow and Hold Position with persisted command state.
+Add move and defend orders, group selection, and Commander Staff interactions.
 
-## Phase 6: Multiplayer Combat
+## Phase 6: Multiplayer Combat Expansion
 
-Implement server-authoritative targeting, melee combat, friendly-fire prevention, and attack orders.
+Expand battle behavior, test server performance, and improve combat feedback.
 
 ## Phase 7: Additional Soldiers
 
@@ -30,7 +30,7 @@ Reuse the foundation for Archer, Knight, and Guard.
 
 ## Phase 8: Advanced Management
 
-Add the management GUI, move and defend orders, retreat, and Commander Staff.
+Add army status management, formations, and additional strategic commands.
 
 ## Phase 9: Distribution
 
