@@ -1,6 +1,7 @@
 package com.minecraftwars.armybattles.client.renderer;
 
 import com.minecraftwars.armybattles.entity.Swordsman;
+import com.minecraftwars.armybattles.client.ClientDisplayPreferences;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -32,7 +33,9 @@ public final class SwordsmanRenderer
 
     @Override
     protected boolean shouldShowName(Swordsman entity, double distanceToCameraSq) {
-        return distanceToCameraSq < 64.0 * 64.0;
+        return (ClientDisplayPreferences.showSoldierNames()
+                || ClientDisplayPreferences.showHealthBars())
+                && distanceToCameraSq < 64.0 * 64.0;
     }
 
     @Override
@@ -41,17 +44,27 @@ public final class SwordsmanRenderer
         int color = team == null
                 ? TeamColor.WHITE.rgb()
                 : entity.getTeamColor();
-        int segmentCount = 10;
-        int filledSegments = Math.max(0, Math.min(segmentCount,
-                (int) Math.ceil(entity.getHealth() / Math.max(1.0F, entity.getMaxHealth()) * segmentCount)));
 
-        MutableComponent bar = Component.literal("█".repeat(filledSegments))
-                .withStyle(Style.EMPTY.withColor(color));
-        if (filledSegments < segmentCount) {
-            bar.append(Component.literal("█".repeat(segmentCount - filledSegments))
-                    .withStyle(Style.EMPTY.withColor(0x454545)));
+        MutableComponent content = Component.empty();
+        if (ClientDisplayPreferences.showSoldierNames()) {
+            content.append(Component.literal(entity.getSoldierName() == null
+                    ? "Swordsman"
+                    : entity.getSoldierName()));
         }
-
-        return bar;
+        if (ClientDisplayPreferences.showHealthBars()) {
+            int segmentCount = 10;
+            int filledSegments = Math.max(0, Math.min(segmentCount,
+                    (int) Math.ceil(entity.getHealth() / Math.max(1.0F, entity.getMaxHealth()) * segmentCount)));
+            if (!content.getString().isEmpty()) {
+                content.append("  ");
+            }
+            content.append(Component.literal("█".repeat(filledSegments))
+                    .withStyle(Style.EMPTY.withColor(color)));
+            if (filledSegments < segmentCount) {
+                content.append(Component.literal("█".repeat(segmentCount - filledSegments))
+                        .withStyle(Style.EMPTY.withColor(0x454545)));
+            }
+        }
+        return content;
     }
 }

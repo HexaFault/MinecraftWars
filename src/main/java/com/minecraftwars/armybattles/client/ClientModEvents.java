@@ -20,6 +20,7 @@ public final class ClientModEvents {
     }
 
     public static void register(IEventBus modEventBus) {
+        ClientDisplayPreferences.load();
         modEventBus.addListener(ClientModEvents::registerKeyMappings);
         NeoForge.EVENT_BUS.addListener(ClientModEvents::onClientTick);
     }

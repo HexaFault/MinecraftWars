@@ -48,8 +48,6 @@ public record ArmySettingsPayload(String name, int colorIndex) implements Custom
             }
 
             PlayerTeam team = ArmyTeams.update(player, name, payload.colorIndex());
-            player.sendSystemMessage(Component.translatable(
-                    "message.armybattles.settings_saved", team.getDisplayName()));
             context.reply(new ArmySettingsSyncPayload(
                     team.getDisplayName().getString(),
                     ArmyTeams.colorIndex(team)

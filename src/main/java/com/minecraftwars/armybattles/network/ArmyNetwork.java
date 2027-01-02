@@ -32,6 +32,56 @@ public final class ArmyNetwork {
                         ArmySettingsSyncPayload.TYPE,
                         ArmySettingsSyncPayload.STREAM_CODEC,
                         ArmySettingsSyncPayload::handle
+                )
+                .playToServer(
+                        ArmyRosterRequestPayload.TYPE,
+                        ArmyRosterRequestPayload.STREAM_CODEC,
+                        ArmyRosterRequestPayload::handle
+                )
+                .playToClient(
+                        ArmyRosterSyncPayload.TYPE,
+                        ArmyRosterSyncPayload.STREAM_CODEC,
+                        ArmyRosterSyncPayload::handle
+                )
+                .playToServer(
+                        ArmyTeamPayload.TYPE,
+                        ArmyTeamPayload.STREAM_CODEC,
+                        ArmyTeamPayload::handle
+                )
+                .playToClient(
+                        ArmyTeamSyncPayload.TYPE,
+                        ArmyTeamSyncPayload.STREAM_CODEC,
+                        ArmyTeamSyncPayload::handle
+                )
+                .playToServer(
+                        ArmyChestPayload.TYPE,
+                        ArmyChestPayload.STREAM_CODEC,
+                        ArmyChestPayload::handle
+                )
+                .playToClient(
+                        ArmyChestSyncPayload.TYPE,
+                        ArmyChestSyncPayload.STREAM_CODEC,
+                        ArmyChestSyncPayload::handle
+                )
+                .playToServer(
+                        ArmyLoadoutPayload.TYPE,
+                        ArmyLoadoutPayload.STREAM_CODEC,
+                        ArmyLoadoutPayload::handle
+                )
+                .playToClient(
+                        ArmyLoadoutSyncPayload.TYPE,
+                        ArmyLoadoutSyncPayload.STREAM_CODEC,
+                        ArmyLoadoutSyncPayload::handle
+                )
+                .playToServer(
+                        ArmyBulkEquipmentPayload.TYPE,
+                        ArmyBulkEquipmentPayload.STREAM_CODEC,
+                        ArmyBulkEquipmentPayload::handle
+                )
+                .playToServer(
+                        ArmySoldierManagementPayload.TYPE,
+                        ArmySoldierManagementPayload.STREAM_CODEC,
+                        ArmySoldierManagementPayload::handle
                 );
     }
 }

@@ -7,7 +7,15 @@ public final class ArmyConfig {
 
     public static final ModConfigSpec.IntValue MAX_SOLDIERS_PER_PLAYER = BUILDER
             .comment("Maximum number of loaded swordsmen owned by one player across all teams.")
-            .defineInRange("maxSoldiersPerPlayer", 32, 1, 256);
+            .defineInRange("maxSoldiersPerPlayer", 50, 1, 256);
+
+    public static final ModConfigSpec.IntValue HEALTH_REGENERATION_DELAY_SECONDS = BUILDER
+            .comment("Seconds after taking damage before a swordsman can regenerate health.")
+            .defineInRange("healthRegenerationDelaySeconds", 10, 0, 3600);
+
+    public static final ModConfigSpec.IntValue HEALTH_REGENERATION_INTERVAL_SECONDS = BUILDER
+            .comment("Seconds between each 1 HP regeneration tick.")
+            .defineInRange("healthRegenerationIntervalSeconds", 5, 1, 3600);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 
