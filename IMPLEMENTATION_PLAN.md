@@ -6,7 +6,7 @@
 - Add separate client-persisted preferences for soldier-name and health-bar visibility, defaulting both to enabled.
 - Update renderer behavior so name and health-bar visibility can change immediately and independently.
 - Change the synced server soldier limit default from 32 to 50 without changing existing server config files.
-- Keep existing Army Builder, ownership, commands, and beta.6 version unchanged.
+- Keep existing Army Builder, ownership, and commands; do not change versions until a release is requested.
 
 ## Phase 2: Default Equipment and Combat
 
